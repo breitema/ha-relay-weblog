@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Relay WebLog 250 verbinden","description":"Adresse des WebLog und Zähler-UID eingeben.","data":{"url":"WebLog-Adresse","password":"WebLog-Passwort","meter_uid":"Zähler-UID","scan_interval":"Abfrageintervall (Sekunden)"}}},"error":{"cannot_connect":"Anmeldung oder Zählerabfrage fehlgeschlagen."}}}

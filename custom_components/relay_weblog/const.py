@@ -1,0 +1,2 @@
+DOMAIN = "relay_weblog"
+DEFAULT_SCAN_INTERVAL = 60

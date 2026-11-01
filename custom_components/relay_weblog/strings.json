@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Connect Relay WebLog 250","description":"Enter the WebLog address and the meter UID.","data":{"url":"WebLog URL","password":"WebLog password","meter_uid":"Meter UID","scan_interval":"Update interval (seconds)"}}},"error":{"cannot_connect":"Unable to authenticate or read the meter."}}}
