@@ -7,13 +7,14 @@
 1. Copy `custom_components/relay_weblog` into `/config/custom_components/` on Home Assistant OS, or publish this folder structure to GitHub and add its repository URL in HACS → Custom repositories → Integration.
 2. Restart Home Assistant.
 3. Settings → Devices & services → Add integration → **Relay WebLog 250**.
-4. Enter the URL (e.g. `http://192.168.140.26`), WebLog password, meter UID (e.g. `1`) and polling interval (default 60 seconds).
+4. Enter the URL (e.g. `http://192.168.140.26`), WebLog password and polling interval (default 60 seconds).
+5. Select one or more meters from the list returned by the WebLog. Existing installations can change their selection under Settings → Devices & services → Relay WebLog 250 → Configure.
 
 The integration currently uses the WebLog's Admin password; use only on a trusted LAN. Password is stored in Home Assistant's configuration entry storage, not in `configuration.yaml`. No cloud or external telemetry is used. Avoid exposing the WebLog HTTP interface to the internet.
 
 ## Sensors
 
-Total imported energy, instantaneous total power, and voltage/current/power for phases L1–L3. The first energy and power registers are used; reverse-direction registers have not been validated. Data is polled through `/api/v1/domain/meterlist/read_values?meter_uid=1` using HMAC-SHA512 with a session token. Query parameters are **not** part of the HMAC message.
+For each selected meter, the integration exposes total imported energy, instantaneous total power, and voltage/current/power for phases L1–L3. The first energy and power registers are used; reverse-direction registers have not been validated. The meter list is retrieved from `/api/v1/domain/meterlist`; meter readings are polled every 60 seconds (configurable) through `/api/v1/domain/meterlist/read_values?meter_uid=<uid>` using HMAC-SHA512 with a session token. Query parameters are **not** part of the HMAC message.
 
 ## Limitations / next steps
 

@@ -79,3 +79,24 @@ class WebLogClient:
 
     async def get_meter(self, meter_uid: int):
         return await self.get("/api/v1/domain/meterlist/get_meter", params={"meter_uid": meter_uid})
+
+    async def get_meters(self):
+        result = await self.get("/api/v1/domain/meterlist")
+        meters = result.get("meters") if isinstance(result, dict) else None
+        if not isinstance(meters, list):
+            raise WebLogError("Unexpected meter list response")
+        seen_uids = set()
+        for meter in meters:
+            if not isinstance(meter, dict):
+                raise WebLogError("Unexpected meter list response")
+            raw_meter_uid = meter.get("UID")
+            try:
+                meter_uid = int(raw_meter_uid)
+            except (TypeError, ValueError) as exc:
+                raise WebLogError("Meter list entry is missing a valid UID") from exc
+            if meter_uid < 1 or str(meter_uid) != str(raw_meter_uid).strip():
+                raise WebLogError("Meter list entry is missing a valid UID")
+            if meter_uid in seen_uids:
+                raise WebLogError("Meter list contains duplicate UIDs")
+            seen_uids.add(meter_uid)
+        return meters
