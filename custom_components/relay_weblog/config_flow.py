@@ -103,7 +103,7 @@ class RelayWebLogFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     def async_get_options_flow(config_entry):
-        return RelayWebLogOptionsFlow(config_entry)
+        return RelayWebLogOptionsFlow()
 
 
 class RelayWebLogOptionsFlow(config_entries.OptionsFlow):
